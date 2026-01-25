@@ -15,9 +15,9 @@ flowchart TD
     end
     
     subgraph "Provider Discovery"
-        PA[Providers.all] --> PC[Check p.caps]
+        PA[Agent.allProviders] --> PC[Check providerTestCaps]
         PC --> PM[Map to provider:model strings]
-        PM --> PS[Provider.forName lookup]
+        PM --> PS[Agent.getProvider lookup]
     end
     
     subgraph "Agent Usage in Tests"
@@ -39,19 +39,16 @@ flowchart TD
 
 To run the full test suite successfully, you'll need to set the following environment variables with valid API keys:
 
-1.  **OPENAI\_API\_KEY** - For OpenAI provider
+1.  **OPENAI\_API\_KEY** - For OpenAI and OpenAI Responses providers
 2.  **ANTHROPIC\_API\_KEY** - For Anthropic/Claude provider
 3.  **GEMINI\_API\_KEY** - For Google Gemini provider
 4.  **MISTRAL\_API\_KEY** - For Mistral provider
 5.  **COHERE\_API\_KEY** - For Cohere provider
 6.  **OPENROUTER\_API\_KEY** - For OpenRouter provider (access to 300+ models)
-7.  **TOGETHER\_API\_KEY** - For Together AI provider
 
 Note: The following providers do not require API keys:
 
 *   **ollama** - Runs locally
-*   **ollama-openai** - Uses local Ollama instance
-*   **google-openai** - Uses GEMINI\_API\_KEY (same as google provider)
 
 ### Setting Up Environment Variables
 
@@ -389,21 +386,17 @@ void runProviderTest(
   Set<ProviderTestCaps>? requiredCaps,
   bool edgeCase = false,
 }) {
-  final providers = edgeCase
-      ? ['google:gemini-2.5-flash'] // Edge cases on Google only
-      : Agent.allProviders
-            .where(
-              (p) =>
-                  requiredCaps == null ||
-                  providerHasTestCaps(p.name, requiredCaps),
-            )
-            .map((p) => '${p.name}:${p.defaultModelNames[ModelKind.chat]}');
+  final providerEntries = edgeCase
+      ? [Agent.getProvider('google')]
+      : Agent.allProviders.where(
+          (p) =>
+              requiredCaps == null ||
+              providerHasTestCaps(p.name, requiredCaps),
+        );
 
-  for (final providerModel in providers) {
-    test('$providerModel: $description', () async {
-      final parts = providerModel.split(':');
-      final providerName = parts[0];
-      final provider = Providers.get(providerName);
+  for (final provider in providerEntries) {
+    final label = '${provider.name}:${provider.defaultModelNames[ModelKind.chat]}';
+    test('$label: $description', () async {
       await testFunction(provider);
     });
   }
