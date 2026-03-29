@@ -2,7 +2,7 @@ This document provides a comprehensive overview of the dartantic\_ai package arc
 
 ## System Purpose
 
-The dartantic\_ai package provides a unified interface to 8 built-in LLM providers through a single import (extensible via `Agent.providerFactories`), implementing a clean abstraction layer that supports:
+The dartantic\_ai package provides a unified interface to 8 built-in LLM providers through a single import (extensible via `Agent.providerFactories`). The companion package **dartantic\_firebase\_ai** adds Gemini via Firebase AI Logic for Flutter apps by registering `firebase-google` and `firebase-vertex` factories. Together they implement a clean abstraction layer that supports:
 
 *   Chat conversations with streaming
 *   Text embeddings generation
