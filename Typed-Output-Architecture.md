@@ -67,6 +67,8 @@ flowchart LR
 | OpenAI     | ✅          | Native response\_format | ✅ |
 | OpenAI Responses | ✅     | Native text\_format (stateful) | ✅ |
 | OpenRouter | ✅          | Native (OpenAI-compatible) | ❌ |
+| xAI        | ✅          | Native response\_format (OpenAI-compatible) | ✅ |
+| xAI Responses | ✅       | Native (stateful Responses API) | ✅ |
 | Anthropic  | ✅          | return\_result tool | ✅ |
 | Google     | ✅          | Native responseSchema + Double Agent | ✅ |
 | Ollama     | ✅          | Native format param (as of ollama\_dart ^0.3.0) | ❌ |
